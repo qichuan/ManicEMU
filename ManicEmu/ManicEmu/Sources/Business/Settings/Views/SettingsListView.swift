@@ -75,6 +75,8 @@ class SettingsListView: BaseView {
             } else if section == .advance {
 #if SIDE_LOAD
                 datas[section] = [.init(type: .airPlay),
+                                  .init(type: .companionScreenSharing),
+                                  .init(type: .companionScreen),
                                   .init(type: .fullScreenWhenConnectController),
                                   .init(type: .bios),
                                   .init(type: .respectSilentMode),
@@ -89,6 +91,8 @@ class SettingsListView: BaseView {
                 ]
 #else
                 datas[section] = [.init(type: .airPlay),
+                                  .init(type: .companionScreenSharing),
+                                  .init(type: .companionScreen),
                                   .init(type: .iCloud),
                                   .init(type: .fullScreenWhenConnectController),
                                   .init(type: .bios),
@@ -463,6 +467,13 @@ class SettingsListView: BaseView {
                         case .skinSound:
                             let value = upateSwitchSettings(extraValue: subActions?.extraValue, cellData: cellData, indexPath: indexPath)
                             Settings.defalut.updateExtra(key: ExtraKey.skinSoundEffects.rawValue, value: value)
+                            
+                        case .companionScreenSharing:
+                            let value = upateSwitchSettings(extraValue: subActions?.extraValue, cellData: cellData, indexPath: indexPath)
+                            Settings.defalut.updateExtra(key: ExtraKey.companionScreenSharing.rawValue, value: value)
+                            
+                        case .companionScreen:
+                            CompanionScreenViewController.show()
                             
                         case .coverScraping:
                             if isWindowHasEnoughSpaceforIpadMultiColumnLayout {

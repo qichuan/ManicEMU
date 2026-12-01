@@ -665,11 +665,13 @@
 	<array>
 		<string>_manicemu._tcp</string>
 		<string>_ra_netplay._tcp</string>
+		<string>_manic-2scr._tcp</string>
+		<string>_manic-2scr._udp</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Camera access required to capture photos for custom game covers in Manic EMU</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Manic EMU needs access to your local network to find and connect with other devices for online gaming.</string>
+	<string>Manic EMU needs access to your local network to find and connect with other devices for online gaming and to share the DS/3DS bottom screen with a nearby iPhone.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Microphone access required for full Nintendo DS game functionality in Manic EMU</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

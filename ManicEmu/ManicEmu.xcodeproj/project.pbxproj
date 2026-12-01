@@ -7,6 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CC2F9EE513074B7D7EC030B3 /* CompanionScreenMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EFB56490C336BF7C2144907 /* CompanionScreenMessage.swift */; };
+		9FEC6A32F91B206A7AE5219D /* MetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CCEA448A456C38E9A55036B /* MetalFrameTap.swift */; };
+		32EF94FD423C76F42CEC1A04 /* CompanionScreenHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B4C415B0985EF561DD7AEA /* CompanionScreenHost.swift */; };
+		79504CBCE5F44D222DF763D3 /* CompanionScreenClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1A7B121CF095780CB5F351 /* CompanionScreenClient.swift */; };
+		CEA948BE8C1C0F5FE2DCFC87 /* CompanionScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A72FE594F154083F3DF4D8 /* CompanionScreenViewController.swift */; };
+		15B8951F1080F9866F245C71 /* CompanionScreenMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EFB56490C336BF7C2144907 /* CompanionScreenMessage.swift */; };
+		D768E3018F77C336F4CFDC6F /* MetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CCEA448A456C38E9A55036B /* MetalFrameTap.swift */; };
+		B2B43AA8BA2F12A4C27DA765 /* CompanionScreenHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B4C415B0985EF561DD7AEA /* CompanionScreenHost.swift */; };
+		EC450E41CAADDF036AAA86CC /* CompanionScreenClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1A7B121CF095780CB5F351 /* CompanionScreenClient.swift */; };
+		DB4F2B28B6F57062BDA36666 /* CompanionScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A72FE594F154083F3DF4D8 /* CompanionScreenViewController.swift */; };
+		ACDE549A505CE484975B181F /* CompanionScreenMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EFB56490C336BF7C2144907 /* CompanionScreenMessage.swift */; };
+		EDB98A5863B88AD3DE3C5D32 /* MetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CCEA448A456C38E9A55036B /* MetalFrameTap.swift */; };
+		7DBF6C1902EEF55D00862300 /* CompanionScreenHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B4C415B0985EF561DD7AEA /* CompanionScreenHost.swift */; };
+		A60FE4E91A30ACFF2587095B /* CompanionScreenClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1A7B121CF095780CB5F351 /* CompanionScreenClient.swift */; };
+		7DD79AF27C21F804595D21FE /* CompanionScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A72FE594F154083F3DF4D8 /* CompanionScreenViewController.swift */; };
+		CACBA8F0A2FE6CF3E0ACE782 /* CompanionScreenMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EFB56490C336BF7C2144907 /* CompanionScreenMessage.swift */; };
+		0E714047B9C9C509E611489A /* MetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CCEA448A456C38E9A55036B /* MetalFrameTap.swift */; };
+		7D9756DC0D7CEAFF28FE8E08 /* CompanionScreenHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B4C415B0985EF561DD7AEA /* CompanionScreenHost.swift */; };
+		68D5B35D433FF489BD84BC49 /* CompanionScreenClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1A7B121CF095780CB5F351 /* CompanionScreenClient.swift */; };
+		6E6BE14267B862CCC12D64E9 /* CompanionScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A72FE594F154083F3DF4D8 /* CompanionScreenViewController.swift */; };
 		00000000000051A10000000F /* RuffleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B188E5A6DD343E5960ABEF0 /* RuffleView.swift */; };
 		00000000000051A100000010 /* FLASH.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6809D2DE31034EF5B9135498 /* FLASH.swift */; };
 		00000000000051A100000011 /* WSC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16B86ECC930242969A108735 /* WSC.swift */; };
@@ -2568,6 +2588,11 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		7EFB56490C336BF7C2144907 /* CompanionScreenMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionScreenMessage.swift; sourceTree = "<group>"; };
+		3CCEA448A456C38E9A55036B /* MetalFrameTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalFrameTap.swift; sourceTree = "<group>"; };
+		78B4C415B0985EF561DD7AEA /* CompanionScreenHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionScreenHost.swift; sourceTree = "<group>"; };
+		BB1A7B121CF095780CB5F351 /* CompanionScreenClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionScreenClient.swift; sourceTree = "<group>"; };
+		B3A72FE594F154083F3DF4D8 /* CompanionScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionScreenViewController.swift; sourceTree = "<group>"; };
 		00000000000051A100000002 /* ManicEmuSimulator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ManicEmuSimulator.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		03741E2E8CB24E5790E97476 /* puae.libretro.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = puae.libretro.framework; path = ../Cores/puae.libretro.framework; sourceTree = SOURCE_ROOT; };
 		0A2DDA01B1DB4E15B8F0C5C6 /* Wii.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wii.swift; sourceTree = "<group>"; };
@@ -7826,6 +7851,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		EB7AC4B34EE664CE2621E88C /* CompanionScreen */ = {
+			isa = PBXGroup;
+			children = (
+				7EFB56490C336BF7C2144907 /* CompanionScreenMessage.swift */,
+				3CCEA448A456C38E9A55036B /* MetalFrameTap.swift */,
+				78B4C415B0985EF561DD7AEA /* CompanionScreenHost.swift */,
+				BB1A7B121CF095780CB5F351 /* CompanionScreenClient.swift */,
+				B3A72FE594F154083F3DF4D8 /* CompanionScreenViewController.swift */,
+			);
+			path = CompanionScreen;
+			sourceTree = "<group>";
+		};
 		57047A062D85215400C62FF6 /* Purchase */ = {
 			isa = PBXGroup;
 			children = (
@@ -13913,6 +13950,7 @@
 		A58C3F43248E27A40099E068 /* Business */ = {
 			isa = PBXGroup;
 			children = (
+				EB7AC4B34EE664CE2621E88C /* CompanionScreen */,
 				A561F94C257DCB4C00E800A8 /* Common */,
 				A5DE1F63256BDC8B0099425B /* Home */,
 				57605FF22D20F1BB00A98B0C /* Games */,
@@ -14643,6 +14681,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CC2F9EE513074B7D7EC030B3 /* CompanionScreenMessage.swift in Sources */,
+				9FEC6A32F91B206A7AE5219D /* MetalFrameTap.swift in Sources */,
+				32EF94FD423C76F42CEC1A04 /* CompanionScreenHost.swift in Sources */,
+				79504CBCE5F44D222DF763D3 /* CompanionScreenClient.swift in Sources */,
+				CEA948BE8C1C0F5FE2DCFC87 /* CompanionScreenViewController.swift in Sources */,
 				00000000000051A10000000F /* RuffleView.swift in Sources */,
 				00000000000051A100000010 /* FLASH.swift in Sources */,
 				00000000000051A100000011 /* WSC.swift in Sources */,
@@ -15089,6 +15132,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				15B8951F1080F9866F245C71 /* CompanionScreenMessage.swift in Sources */,
+				D768E3018F77C336F4CFDC6F /* MetalFrameTap.swift in Sources */,
+				B2B43AA8BA2F12A4C27DA765 /* CompanionScreenHost.swift in Sources */,
+				EC450E41CAADDF036AAA86CC /* CompanionScreenClient.swift in Sources */,
+				DB4F2B28B6F57062BDA36666 /* CompanionScreenViewController.swift in Sources */,
 				C425CFE2F6744DD2B82FDB01 /* RuffleView.swift in Sources */,
 				4C03A073F6DB40669F022100 /* FLASH.swift in Sources */,
 				58D0423D007B462DB353AA16 /* WSC.swift in Sources */,
@@ -15572,6 +15620,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ACDE549A505CE484975B181F /* CompanionScreenMessage.swift in Sources */,
+				EDB98A5863B88AD3DE3C5D32 /* MetalFrameTap.swift in Sources */,
+				7DBF6C1902EEF55D00862300 /* CompanionScreenHost.swift in Sources */,
+				A60FE4E91A30ACFF2587095B /* CompanionScreenClient.swift in Sources */,
+				7DD79AF27C21F804595D21FE /* CompanionScreenViewController.swift in Sources */,
 				220A1FDAB02E4E41999363CA /* RuffleView.swift in Sources */,
 				2315CFACDCA546689D506EEB /* FLASH.swift in Sources */,
 				54CDF4E1512F4F639EE3CDC2 /* WSC.swift in Sources */,
@@ -16038,6 +16091,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CACBA8F0A2FE6CF3E0ACE782 /* CompanionScreenMessage.swift in Sources */,
+				0E714047B9C9C509E611489A /* MetalFrameTap.swift in Sources */,
+				7D9756DC0D7CEAFF28FE8E08 /* CompanionScreenHost.swift in Sources */,
+				68D5B35D433FF489BD84BC49 /* CompanionScreenClient.swift in Sources */,
+				6E6BE14267B862CCC12D64E9 /* CompanionScreenViewController.swift in Sources */,
 				E4DFA97292C840F29BC49ED5 /* RuffleView.swift in Sources */,
 				A0D929BA27CC4FE68A49BDAB /* FLASH.swift in Sources */,
 				AD7D0110DD684A0DA5505F08 /* WSC.swift in Sources */,

@@ -41,7 +41,9 @@ struct SettingItem {
              privacyPolicy,
              featuredItems,
              coverScraping,
-             resetTips
+             resetTips,
+             companionScreenSharing,
+             companionScreen
     }
     
     var type: ItemType
@@ -98,6 +100,8 @@ struct SettingItem {
             return .switch(.init(state: (Settings.defalut.getExtraBool(key: ExtraKey.rumble.rawValue) ?? false) ? .on : .off))
         case .skinSound:
             return .switch(.init(state: (Settings.defalut.getExtraBool(key: ExtraKey.skinSoundEffects.rawValue) ?? true) ? .on : .off))
+        case .companionScreenSharing:
+            return .switch(.init(state: (Settings.defalut.getExtraBool(key: ExtraKey.companionScreenSharing.rawValue) ?? false) ? .on : .off))
         default:
             return nil
         }
@@ -112,6 +116,7 @@ struct SettingItem {
                 .respectSilentMode,
                 .rumble,
                 .skinSound,
+                .companionScreenSharing,
                 .appearance:
             return nil
             
@@ -136,7 +141,7 @@ struct SettingItem {
             [R.Color.Green]
         case .skin, .skinSound, .about:
             [R.Color.Pink]
-        case .airPlay, .qq, .telegram, .shareApp, .coverScraping:
+        case .airPlay, .qq, .telegram, .shareApp, .coverScraping, .companionScreenSharing, .companionScreen:
             [R.Color.Indigo]
         case .quickGame, .iCloud, .triggerPro, .clearCache:
             [R.Color.Yellow]
@@ -215,6 +220,10 @@ struct SettingItem {
             ASIcon.symbolImage(R.image.cover_iconSymbols(), colors: iconColors)
         case .resetTips:
             ASIcon.symbol(.textBubble, colors: iconColors)
+        case .companionScreenSharing:
+            ASIcon.symbol(.wifi, colors: iconColors)
+        case .companionScreen:
+            ASIcon.symbol(.candybarphone, colors: iconColors)
         }
     }
     
@@ -284,6 +293,10 @@ struct SettingItem {
             R.string.localizable.coverScraping()
         case .resetTips:
             R.string.localizable.resetTips()
+        case .companionScreenSharing:
+            "Share Bottom Screen"
+        case .companionScreen:
+            "Use as Bottom Screen"
         }
     }
     
@@ -330,6 +343,10 @@ struct SettingItem {
 #endif
         } else if type == .resetTips {
             return R.string.localizable.resetTipsDesc()
+        } else if type == .companionScreenSharing {
+            return "While playing DS or 3DS, let a nearby iPhone running Manic EMU show and control the bottom screen."
+        } else if type == .companionScreen {
+            return "Turn this iPhone into the touch screen for a DS or 3DS game running on another iPhone."
         }
         return nil
     }

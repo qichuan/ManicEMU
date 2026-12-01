@@ -70,6 +70,9 @@ class PlayViewController: GameViewController {
     private var gameMetalView: UIView? = nil
     //3DS核心
     private var citraCore: ThreeDSEmulatorBridge? = nil
+    /// Streams the DS/3DS bottom screen to a second iPhone (see Business/CompanionScreen).
+    private var companionScreenHost: CompanionScreenHost? = nil
+    private var companionScreenTimer: Timer? = nil
     //JGenesis核心
     private var jGenesisCore: JGenesisView? {
         if manicGame.isJGenesisCore {
@@ -827,6 +830,7 @@ class PlayViewController: GameViewController {
         //更新声音
         updateAudio()
         shortcutsButtonContainer.isHidden = false
+        updateCompanionScreenHost()
         //游戏启动稳定后禁用安全模式
         if manicGame.safeMode {
             DispatchQueue.main.asyncAfter(delay: 5, execute: { [weak self] in
@@ -846,6 +850,9 @@ class PlayViewController: GameViewController {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         repeatTimer.suspend()
+        if isBeingDismissed || isMovingFromParent || navigationController?.isBeingDismissed == true {
+            stopCompanionScreenHost()
+        }
         //清理AirPlay画面
         if let airPlayViewController = ExternalSceneDelegate.airPlayViewController, let airPlayGameView = airPlayViewController.libretroView {
             if manicGame.isLibretroType || manicGame.isJGenesisCore || manicGame.isJ2MECore || manicGame.isRuffleCore {
@@ -3287,6 +3294,7 @@ extension PlayViewController {
     }
     
     private func quit() {
+        stopCompanionScreenHost()
         if manicGame.isCitra3DS {
             citraCore?.stop()
             DispatchQueue.main.asyncAfter(delay: 0.5) {
@@ -4615,6 +4623,134 @@ extension PlayViewController {
     static func updateWiiController() {
         if let currentPlayViewController {
             currentPlayViewController.updateWiiController()
+        }
+    }
+}
+
+//MARK: - DS/3DS Companion Screen
+/// Streams the bottom screen to a second iPhone running Manic EMU, and applies its touches.
+/// Frames are captured from the game's CAMetalLayer by MetalFrameTap, so this works for
+/// every DS/3DS core (Citra, Azahar, melonDS DS, DeSmuME) without core changes.
+extension PlayViewController {
+    private var supportsCompanionScreen: Bool {
+        manicGame.gameType == .ds || manicGame.gameType == ._3ds
+    }
+    
+    private func updateCompanionScreenHost() {
+        let isSharingEnabled = Settings.defalut.getExtraBool(key: ExtraKey.companionScreenSharing.rawValue) ?? false
+        guard isSharingEnabled, supportsCompanionScreen else {
+            stopCompanionScreenHost()
+            return
+        }
+        guard companionScreenHost == nil else { return }
+        
+        let host = CompanionScreenHost(gameName: manicGame.name)
+        host.touchHandler = { [weak self] point in
+            self?.applyCompanionTouch(point)
+        }
+        host.connectionHandler = { [weak self] isConnected in
+            guard let self else { return }
+            if isConnected {
+                self.startCompanionScreenCapture()
+            } else {
+                self.stopCompanionScreenCapture()
+            }
+        }
+        host.start()
+        companionScreenHost = host
+    }
+    
+    private func stopCompanionScreenHost() {
+        stopCompanionScreenCapture()
+        companionScreenHost?.stop()
+        companionScreenHost = nil
+    }
+    
+    private func startCompanionScreenCapture() {
+        companionScreenTimer?.invalidate()
+        updateCompanionScreenCapture()
+        // Re-resolve the layer and crop rect periodically: cores create their Metal views late,
+        // and skins/orientation can change mid-game.
+        let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+            self?.updateCompanionScreenCapture()
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        companionScreenTimer = timer
+    }
+    
+    private func stopCompanionScreenCapture() {
+        companionScreenTimer?.invalidate()
+        companionScreenTimer = nil
+        MetalFrameTap.shared.stop()
+        applyCompanionTouch(nil)
+    }
+    
+    private func updateCompanionScreenCapture() {
+        guard let host = companionScreenHost, host.isConnected else { return }
+        guard let target = companionScreenCaptureTarget() else {
+            MetalFrameTap.shared.updateCropRect(.null)
+            return
+        }
+        
+        if !MetalFrameTap.shared.isTapping(target.layer) {
+            MetalFrameTap.shared.start(layer: target.layer) { [weak host] jpeg in
+                host?.send(frame: jpeg)
+            }
+        }
+        MetalFrameTap.shared.updateCropRect(target.cropRect)
+    }
+    
+    /// The game's Metal layer, and the bottom screen's rect inside it in drawable pixels.
+    private func companionScreenCaptureTarget() -> (layer: CAMetalLayer, cropRect: CGRect)? {
+        guard
+            let window = view.window,
+            let gameMetalView, gameMetalView.window === window, // Not while the game is on an AirPlay display.
+            let layer = Self.findMetalLayer(in: gameMetalView.layer),
+            layer.bounds.width > 0, layer.bounds.height > 0,
+            let controllerSkin = controllerView.controllerSkin as? ControllerSkin,
+            let frames = controllerSkin.getFrames(window: window),
+            let touchFrame = frames.touchGameViewFrame
+        else { return nil }
+        
+        // The skin's touch screen area is exactly where the bottom screen is drawn (it's also how
+        // local touches are mapped), so it works for every core and every dual-screen skin.
+        let skinFrame = frames.skinFrame
+        let bottomScreenInWindow = CGRect(x: skinFrame.minX + touchFrame.minX,
+                                          y: skinFrame.minY + touchFrame.minY,
+                                          width: touchFrame.width,
+                                          height: touchFrame.height)
+        
+        let bottomScreenInLayer = layer.convert(bottomScreenInWindow, from: window.layer)
+        let scaleX = layer.drawableSize.width / layer.bounds.width
+        let scaleY = layer.drawableSize.height / layer.bounds.height
+        let cropRect = CGRect(x: (bottomScreenInLayer.minX - layer.bounds.minX) * scaleX,
+                              y: (bottomScreenInLayer.minY - layer.bounds.minY) * scaleY,
+                              width: bottomScreenInLayer.width * scaleX,
+                              height: bottomScreenInLayer.height * scaleY)
+        return (layer: layer, cropRect: cropRect)
+    }
+    
+    private static func findMetalLayer(in layer: CALayer) -> CAMetalLayer? {
+        if let metalLayer = layer as? CAMetalLayer { return metalLayer }
+        for sublayer in layer.sublayers ?? [] {
+            if let metalLayer = findMetalLayer(in: sublayer) { return metalLayer }
+        }
+        return nil
+    }
+    
+    private func applyCompanionTouch(_ point: CGPoint?) {
+        // ControllerView only accepts controller-skin inputs; ControllerViewInputMapping maps them to
+        // DSGameInput / ThreeDSGameInput by name, exactly like a skin's touchScreen item.
+        let x = AnyInput(stringValue: "touchScreenX", intValue: nil, type: .controller(.controllerSkin), isContinuous: true)
+        let y = AnyInput(stringValue: "touchScreenY", intValue: nil, type: .controller(.controllerSkin), isContinuous: true)
+        
+        if let point {
+            guard supportsCompanionScreen, controllerView.controllerSkin != nil else { return }
+            controllerView.activate(x, value: Double(point.x))
+            controllerView.activate(y, value: Double(point.y))
+        } else {
+            controllerView.deactivate(x)
+            controllerView.deactivate(y)
         }
     }
 }
